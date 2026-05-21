@@ -1,0 +1,157 @@
+<!-- 28/11/25 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe - Solo</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: #fff8dc;
+            text-align: center;
+            margin: 0; padding: 0;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 40px;
+            color: #ff69b4;
+            text-shadow: 2px 2px #ffe4e1;
+        }
+        .board {
+            width: 320px; height: 320px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .cell {
+            background: #fff0f5;
+            border: 3px solid #ffb6c1;
+            border-radius: 15px;
+            font-size: 60px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cell:hover { background: #ffe4e1; transform: scale(1.05); }
+        #msg { font-size:24px; margin-top:15px; font-weight:bold; color:#ff69b4; text-shadow:1px 1px #ffe4e1; }
+        button {
+            margin-top:20px; padding:12px 25px; font-size:20px;
+            border:none; background:#ff69b4; color:white;
+            border-radius:12px; cursor:pointer; font-weight:bold;
+            box-shadow:2px 2px #ffb6c1; transition:0.3s;
+        }
+        button:hover { background:#ff1493; box-shadow:3px 3px #ff69b4; }
+    </style>
+</head>
+<body>
+
+<h1>Tic Tac Toe</h1>
+<div class="board">
+    <div id="c0" class="cell"></div>
+    <div id="c1" class="cell"></div>
+    <div id="c2" class="cell"></div>
+    <div id="c3" class="cell"></div>
+    <div id="c4" class="cell"></div>
+    <div id="c5" class="cell"></div>
+    <div id="c6" class="cell"></div>
+    <div id="c7" class="cell"></div>
+    <div id="c8" class="cell"></div>
+</div>
+
+<p id="msg">Your turn (X)</p>
+<button id="reset">Reset</button>
+
+<script>
+let gameOver=false;
+
+function checkWin(p){
+    const b=[];
+    for(let i=0;i<9;i++) b[i]=document.getElementById("c"+i).textContent;
+    return (
+        (b[0]==p && b[1]==p && b[2]==p) ||
+        (b[3]==p && b[4]==p && b[5]==p) ||
+        (b[6]==p && b[7]==p && b[8]==p) ||
+        (b[0]==p && b[3]==p && b[6]==p) ||
+        (b[1]==p && b[4]==p && b[7]==p) ||
+        (b[2]==p && b[5]==p && b[8]==p) ||
+        (b[0]==p && b[4]==p && b[8]==p) ||
+        (b[2]==p && b[4]==p && b[6]==p)
+    );
+}
+
+function computerMove(){
+    if(gameOver) return;
+    let empty=[];
+    for(let i=0;i<9;i++) if(document.getElementById("c"+i).textContent=="") empty.push(i);
+    if(empty.length==0) return;
+
+    let rand=empty[Math.floor(Math.random()*empty.length)];
+    let cell=document.getElementById("c"+rand);
+    cell.textContent="O";
+    cell.style.color="#ff1493";
+
+    if(checkWin("O")){
+        alert("Computer Wins! 😭");
+        document.getElementById("msg").textContent="Computer Wins!";
+        gameOver=true;
+    }
+}
+
+for(let i=0;i<9;i++){
+    let cell=document.getElementById("c"+i);
+    cell.onclick=function(){
+        if(cell.textContent!="" || gameOver) return;
+
+        // Player move
+        cell.textContent="X";
+        cell.style.color="#1e90ff";
+
+        if(checkWin("X")){
+            alert("You Win! 🎉");
+            document.getElementById("msg").textContent="You Win!";
+            gameOver=true;
+            return;
+        }
+
+        // draw check
+        let draw=true;
+        for(let j=0;j<9;j++) if(document.getElementById("c"+j).textContent=="") draw=false;
+        if(draw && !gameOver){
+            alert("Draw! 😎");
+            document.getElementById("msg").textContent="Draw!";
+            gameOver=true;
+            return;
+        }
+
+        // Computer move
+        computerMove();
+
+        // Check draw after computer
+        draw=true;
+        for(let j=0;j<9;j++) if(document.getElementById("c"+j).textContent=="") draw=false;
+        if(draw && !gameOver){
+            alert("Draw! 😎");
+            document.getElementById("msg").textContent="Draw!";
+            gameOver=true;
+        }
+
+        if(!gameOver) document.getElementById("msg").textContent="Your turn (X)";
+    }
+}
+
+document.getElementById("reset").onclick=function(){
+    for(let i=0;i<9;i++){
+        let c=document.getElementById("c"+i);
+        c.textContent="";
+        c.style.color="black";
+    }
+    gameOver=false;
+    document.getElementById("msg").textContent="Your turn (X)";
+}
+</script>
+
+</body>
+</html>
